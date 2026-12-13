@@ -91,7 +91,7 @@ let change_flag = 0;
 let allO = [
 
     [
-        ["src", "s0"],
+        ["noise", 1,0.1,0.01],
         ["blend", ["src","o0"], 0.],
         ["out", "o0"]
     ],
@@ -104,7 +104,6 @@ let allO = [
 
     [
         ["src","o1"],
-        // ["repeat",3.,1.],
         ["blend", ["src","o2"], 0.],
         ["out","o2"]
     ]
@@ -157,6 +156,9 @@ function setup_iframe(){
                         window.pot3Value = 1;
                         window.pot2Value = 1;
                         window.pot1Value = 1;
+                        window.gyro1Value = 1;
+                        window.gyro2Value = 1;
+
 
             window.h = h;
 
@@ -223,7 +225,7 @@ const blend = new Set(["diff", "blend", "mult", "add", "sub","linearBurn","color
 ])
 const number = new Set(["number"]);
 const system = new Set(["system"]);
-const vrbls = new Set(["W","X","Y","Z"]);
+const vrbls = new Set(["1","2","3","4","5","6","7","U","V","W","X","Y","Z"]);
 let itemtype = (item) => {
 	if (typeof item === "number") return "number"; 
     if (out.has(item[0])) return "out";
@@ -251,6 +253,9 @@ function update_page() {
     X = () => window.pot2Value;
     Y = () => window.pot3Value;
     Z = () => window.pot4Value;
+    U = () => window.gyro1Value;
+    V = () => window.gyro2Value;
+
 
 
     s0.initCam(0);
@@ -554,6 +559,16 @@ let keys = {
 "X" : ["X"],
 "Y" : ["Y"],
 "Z" : ["Z"],
+"U" : ["U"],
+"V" : ["V"],
+"1" : ["1"],
+"2" : ["2"],
+"3" : ["3"],
+"4" : ["4"],
+"5" : ["5"],
+"6" : ["6"],
+
+
 
 
 //numbers
@@ -637,51 +652,6 @@ let runCmd = (keystroke) => {
     let item = keys[cmd.KEY];
     // console.log(cmd.KEY);
     let [cur, curI] = getcurrentref();
-//     const key = String(cmd.KEY);
-//     // change_flag = 1;
-//     // const ismod_orblend = modulate.has(item[0]) 
-//     if (!/^[a-zA-Z]/.test(cmd.KEY)) {
-//    // code       
-//     // if (typeof cur[curI] !== 'number' || cur[curI] !== "X") return;
-//     if (key.startsWith("4")&& key.length>1){
-//         // const pot_val4 = Number(key.slice(1));
-//         console.log("potval4:");
-
-//     frame.contentWindow.pot4Value = Number(key.slice(1));
-
-//         // console.log(pot_val4);
-//     }
-//     else if (key.startsWith("3")&& key.length>1){
-//         // const pot_val4 = Number(key.slice(1));
-//         console.log("potval3:");
-
-//     frame.contentWindow.pot3Value = Number(key.slice(1));
-
-//         // console.log(pot_val4);
-//     }
-//         else if (key.startsWith("2")&& key.length>1){
-//         // const pot_val4 = Number(key.slice(1));
-//         console.log("potval2:");
-
-//     frame.contentWindow.pot2Value = Number(key.slice(1));
-
-//         // console.log(pot_val4);
-//     }
-//         else if (key.startsWith("1")&& key.length>1){
-//         // const pot_val4 = Number(key.slice(1));
-//         console.log("potval1:");
-
-//     frame.contentWindow.pot1Value = Number(key.slice(1));
-
-//         // console.log(pot_val4);
-//     }
-//     else {
-//         cur[curI] = Number(cmd.KEY);
-//         updateUI();
-//         update_page();
-
-//     }
-// }
 
       const key = String(cmd.KEY);
     // change_flag = 1;
@@ -721,6 +691,27 @@ let runCmd = (keystroke) => {
 
         // console.log(pot_val4);
     }
+
+             else if (key.startsWith("5")&& key.length>1){
+            // const pot_val4 = Number(key.slice(1));
+            console.log("gyro1val:");
+
+
+                 frame.contentWindow.gyro1Value = Number(key.slice(1));
+
+            // console.log(pot_val4);
+        }   
+
+             else if (key.startsWith("6")&& key.length>1){
+            // const pot_val4 = Number(key.slice(1));
+            // console.log("potval1:");
+
+            console.log("gyro2val:");
+
+            frame.contentWindow.gyro2Value = Number(key.slice(1));
+
+            // console.log(pot_val4);
+        }   
     // else {
     //     cur[curI] = Number(cmd.KEY);
     //     updateUI();
@@ -767,6 +758,32 @@ let runCmd = (keystroke) => {
                 cur[curI] = "W";
         updateUI();
         update_page();
+            // console.log(pot_val4);
+        }   
+
+         else if (key.startsWith("5")&& key.length>1){
+            // const pot_val4 = Number(key.slice(1));
+            // console.log("potval1:");
+
+
+                cur[curI] = "U";
+        updateUI();
+        update_page();
+                    frame.contentWindow.gyro1Value = Number(key.slice(1));
+
+            // console.log(pot_val4);
+        }   
+
+             else if (key.startsWith("6")&& key.length>1){
+            // const pot_val4 = Number(key.slice(1));
+            // console.log("potval1:");
+
+
+                cur[curI] = "V";
+        updateUI();
+        update_page();
+                    frame.contentWindow.gyro2Value = Number(key.slice(1));
+
             // console.log(pot_val4);
         }   
 }
@@ -1134,7 +1151,57 @@ let runCmd = (keystroke) => {
             }
         }	
 
+        else if (sel_type === "variable"){
+            if (cmd_type === "variable"){
+                if (item[0] === "1"){
+                    cur[curI] = "W";
+                    updateUI();
+                    update_page();
+                    frame.contentWindow.pot1Value = Number(key.slice(1));
+                }
+                                if (item[0] === "2"){
+                    cur[curI] = "X";
+                    updateUI();
+                    update_page();
+                    frame.contentWindow.pot2Value = Number(key.slice(1));
+                }
 
+                                if (item[0] === "3"){
+                    cur[curI] = "Y";
+                    updateUI();
+                    update_page();
+                    frame.contentWindow.pot2Value = Number(key.slice(1));
+                }
+                                if (item[0] === "4"){
+                    cur[curI] = "Z";
+                    updateUI();
+                    update_page();
+                    frame.contentWindow.pot3Value = Number(key.slice(1));
+                }
+                                if (item[0] === "5"){
+                    cur[curI] = "U";
+                    updateUI();
+                    update_page();
+                    frame.contentWindow.gyro1Value = Number(key.slice(1));
+                }
+
+                                if (item[0] === "6"){
+                    cur[curI] = "V";
+                    updateUI();
+                    update_page();
+                    frame.contentWindow.gyro2Value = Number(key.slice(1));
+                }
+            }
+
+           else if (cmd_type === "number"){
+                cur[curI] = 1;
+                number_change();
+            }
+            else {
+
+            }
+
+        }
 
 
         else if (sel_type === "number" && cmd_type !== "variable"){
