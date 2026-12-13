@@ -459,14 +459,21 @@ void loop() {
                   // Serial.print("x = ");
                   // Serial.println(angleX);
                      dtostrf(angleX,6,2,value);
-                    sendstr = value;
+                    sendstr = "5";
+                      sendstr.concat(value);
+
                     doc["KEY"] = sendstr;
                               // doc["KEY2"] = pinToLetter[i];
                                         // draw_text(str1);
                     json_command = "";
                   serializeJson(doc, json_command);
-            statusChar.writeValue(json_command);
+                   tempChar.writeValue(json_command);
+
+ 
+                  // buttonState4 = digitalRead(4);
 /*
+
+
                   Serial.println();  
                    while (Serial.available() == 0) {}     
                   str2 = Serial.readStringUntil('\n');
@@ -520,9 +527,17 @@ void loop() {
 
     if (reading5 != buttonState5) {
       buttonState5 = reading5;
-      if (buttonState5 == LOW) {
+      while (digitalRead(2) == LOW) {
 
-                  buttonState5 = digitalRead(2);
+               cap.begin(0x5A);
+          cap.setAutoconfig(true);
+
+                  // // Determine the tilting direction based on angleX and angleY
+                  // Serial.print("Y = ");
+                  // Serial.println(angleY);
+                
+                }
+                
 
       }
     }
@@ -530,9 +545,24 @@ void loop() {
     if (reading6 != buttonState6) {
       buttonState6 = reading6;
       while (buttonState6 == LOW) {
+          
+              if (IMU.accelerationAvailable()) {
+                  IMU.readAcceleration(x, y, z);
 
-       cap.begin(0x5A);
-          cap.setAutoconfig(true);
+                  // Calculate tilt angles in degrees
+                 angleY = atan2(y, sqrt(x * x + z * z)) * 2 / PI;
+                  dtostrf(angleY,6,2,value);
+                  // Serial.println(value);
+                      sendstr = "6";
+                      sendstr.concat(value);
+
+                    doc["KEY"] = sendstr;
+                              // doc["KEY2"] = pinToLetter[i];
+                                        // draw_text(str1);
+                    json_command = "";
+                  serializeJson(doc, json_command);
+                   tempChar.writeValue(json_command);
+
 
                    
                                      buttonState6 = digitalRead(1);
