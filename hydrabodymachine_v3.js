@@ -9,6 +9,9 @@
 //also using Geikha's hyper-hydra hydra-blend extension
 //https://github.com/geikha/hyper-hydra
 
+//Using p5.ble.js from https://itpnyu.github.io/p5ble-website/
+//Uses Pattern 3 (streaming) and 4 (bi-directional) from Nick Puckett's documentation of the p5.ble.js library: https://github.com/DigitalFuturesOCADU/df-pong/blob/main/ble/BLE-BASICS.md
+
 import { reactive } from "./chowk.js";
 import { dom } from "./dom.js";
 
