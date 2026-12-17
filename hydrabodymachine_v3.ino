@@ -2,6 +2,7 @@
 //Arduino Nano BLE Rev 2 + Adafruit MPR121
 //Modified MPR121test.ino from Adafruit MPR121 Library
 //Modified StringExample.ino from ArduinoJson Library
+//Uses Pattern 3 (streaming) and 4 (bi-directional) from Nick Puckett's documentation of the p5.ble.js library: https://github.com/DigitalFuturesOCADU/df-pong/blob/main/ble/BLE-BASICS.md
 
 /*
 This is a library for the MPR121 12-channel Capacitive touch sensor
