@@ -2,7 +2,13 @@
 //Arduino Nano BLE Rev 2 + Adafruit MPR121
 //Modified MPR121test.ino from Adafruit MPR121 Library
 //Modified StringExample.ino from ArduinoJson Library
+//Included dtostrf function from avr-libc
+//Modified Debounce.ino from built-in examples
+//Modified ssd1306_128x64_i2c.ino from Adafruit SSD1306 library
+//Modified Accelerometer Application from https://docs.arduino.cc/tutorials/nano-33-ble-rev2/imu-accelerometer/
+//Included USBHID Keyboard.ino example from https://github.com/arduino/ArduinoCore-mbed/blob/main/libraries/USBHID/examples/Keyboard/Keyboard.ino
 //Uses Pattern 3 (streaming) and 4 (bi-directional) from Nick Puckett's documentation of the p5.ble.js library: https://github.com/DigitalFuturesOCADU/df-pong/blob/main/ble/BLE-BASICS.md
+
 
 /*
 This is a library for the MPR121 12-channel Capacitive touch sensor
@@ -107,7 +113,6 @@ BSD license, all text above must be included in any redistribution
 
   This example code is in the public domain.
 */
-
 
 #include <Wire.h>
 #include <ArduinoJson.h>
